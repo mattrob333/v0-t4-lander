@@ -1,216 +1,117 @@
-"use client"
-
 import Link from "next/link"
-import { SimpleImage } from "@/components/ui/simple-image"
-import { Button } from "@/components/ui/button"
 import { Mail, MapPin, ArrowRight } from "lucide-react"
-import { useState } from "react"
-import { ScheduleDialog } from "./schedule-dialog"
+
+const NAV_LINKS = [
+  { name: "Home", href: "/" },
+  { name: "Growth Flywheel", href: "/growth-flywheel" },
+  { name: "How It Works", href: "/how-it-works" },
+  { name: "About", href: "/about" },
+  { name: "Blog", href: "/blog" },
+  { name: "Contact", href: "/contact" },
+]
+
+const FLYWHEEL_STAGES = [
+  { name: "SEO & Content Engine", href: "/growth-flywheel#seo-content" },
+  { name: "AI Call Handling", href: "/growth-flywheel#call-handling" },
+  { name: "Lead Conversion", href: "/growth-flywheel#lead-conversion" },
+  { name: "Job Execution & Upsell", href: "/growth-flywheel#job-execution" },
+  { name: "Review & Reputation", href: "/growth-flywheel#reviews" },
+]
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
-  const [showScheduleDialog, setShowScheduleDialog] = useState(false)
-
-  const pages = [
-    { name: "Home", href: "/" },
-    { name: "Solutions", href: "/solutions" },
-    { name: "AI Solutions", href: "/ai-solutions" },
-    { name: "Contact", href: "/contact" }
-  ]
-
-  const solutionCategories = [
-    { name: "Customer Self-Service", href: "/solutions/customer-self-service" },
-    { name: "Agent & Employee Copilots", href: "/solutions/agent-employee-copilots" },
-    { name: "Analytics & Quality Intelligence", href: "/solutions/analytics-quality-intelligence" },
-    { name: "Automation & Orchestration", href: "/solutions/automation-orchestration" },
-    { name: "LLM, Platforms & Integration", href: "/solutions/llm-platforms-integration" },
-    { name: "Advisory, Training & Managed AI", href: "/solutions/advisory-training-managed-ai" }
-  ]
-
-  const contactInfo = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: "info@tier4intelligence.com",
-      href: "mailto:info@tier4intelligence.com"
-    },
-    {
-      icon: MapPin,
-      label: "Location",
-      value: "925 North Point Parkway, Alpharetta, GA 30005",
-      href: null
-    }
-  ]
 
   return (
-    <footer className="bg-neutral-900 text-white">
+    <footer className="bg-navy-900 text-cream-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="py-16">
-          <div className="grid gap-12 lg:grid-cols-6">
-            {/* Logo and Company Info */}
-            <div className="lg:col-span-2">
+          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+            {/* Logo & Company Info */}
+            <div className="lg:col-span-1">
               <Link href="/" className="inline-block mb-6">
-                <SimpleImage
-                  src="tier4-logo-horizontal-dark"
-                  alt="Tier 4 Intelligence"
-                  width={280}
-                  height={64}
-                  className="h-12 w-auto"
-                />
+                <span className="font-mono text-[11px] font-normal uppercase tracking-[0.18em] text-teal-400">
+                  Tier 4 Intelligence
+                </span>
               </Link>
-              <p className="text-white/70 text-lg mb-6 max-w-md">
-                AI consulting that delivers results. Get a working proof-of-concept in 5 days with validated ROI for your enterprise.
-              </p>
-              <div className="flex flex-col gap-4">
-                {contactInfo.map((contact, index) => {
-                  const Icon = contact.icon
-                  const content = (
-                    <div className="flex items-center gap-3 text-white/80 hover:text-white transition-colors">
-                      <div className="p-2 rounded-lg bg-[#00A878]/20">
-                        <Icon className="h-4 w-4 text-[#00A878]" />
-                      </div>
-                      <div>
-                        <div className="text-sm text-white/60">{contact.label}</div>
-                        <div className="font-medium">{contact.value}</div>
-                      </div>
-                    </div>
-                  )
-                  
-                  return contact.href ? (
-                    <a key={index} href={contact.href} className="block">
-                      {content}
-                    </a>
-                  ) : (
-                    <div key={index}>
-                      {content}
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-
-            {/* Pages Navigation */}
-            <div>
-              <h3 className="text-lg font-semibold mb-6">Pages</h3>
-              <nav className="flex flex-col gap-3">
-                {pages.map((page) => (
-                  <Link
-                    key={page.href}
-                    href={page.href}
-                    className="text-white/70 hover:text-white transition-colors hover:translate-x-1 duration-200 flex items-center gap-2 group"
-                  >
-                    {page.name}
-                    <ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </Link>
-                ))}
-              </nav>
-            </div>
-
-            {/* Solutions */}
-            <div>
-              <h3 className="text-lg font-semibold mb-6">Solutions</h3>
-              <nav className="flex flex-col gap-3">
-                {solutionCategories.map((category) => (
-                  <Link
-                    key={category.href}
-                    href={category.href}
-                    className="text-white/70 hover:text-white transition-colors hover:translate-x-1 duration-200 flex items-center gap-2 group text-sm"
-                  >
-                    {category.name}
-                    <ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </Link>
-                ))}
-              </nav>
-            </div>
-
-            {/* Industries */}
-            <div>
-              <h3 className="text-lg font-semibold mb-6">Industries</h3>
-              <nav className="flex flex-col gap-3">
-                <Link
-                  href="/ai-solutions/healthcare"
-                  className="text-white/70 hover:text-white transition-colors hover:translate-x-1 duration-200 flex items-center gap-2 group text-sm"
-                >
-                  Healthcare
-                  <ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </Link>
-                <Link
-                  href="/ai-solutions/finance"
-                  className="text-white/70 hover:text-white transition-colors hover:translate-x-1 duration-200 flex items-center gap-2 group text-sm"
-                >
-                  Financial Services
-                  <ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </Link>
-                <Link
-                  href="/ai-solutions/manufacturing"
-                  className="text-white/70 hover:text-white transition-colors hover:translate-x-1 duration-200 flex items-center gap-2 group text-sm"
-                >
-                  Manufacturing
-                  <ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </Link>
-                <Link
-                  href="/ai-solutions/retail"
-                  className="text-white/70 hover:text-white transition-colors hover:translate-x-1 duration-200 flex items-center gap-2 group text-sm"
-                >
-                  Retail
-                  <ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </Link>
-                <Link
-                  href="/ai-solutions"
-                  className="text-white/70 hover:text-white transition-colors hover:translate-x-1 duration-200 flex items-center gap-2 group text-sm font-medium"
-                >
-                  View All Industries
-                  <ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </Link>
-              </nav>
-            </div>
-
-            {/* CTA */}
-            <div>
-              <h3 className="text-lg font-semibold mb-6">Get Started</h3>
-              <p className="text-white/70 mb-4">
-                Ready to transform your business with AI?
+              <p className="text-cream-300/70 text-sm leading-relaxed mb-6">
+                We build and operate AI systems that compound growth across PE-backed home services platforms.
               </p>
               <div className="flex flex-col gap-3">
-                <Button
-                  onClick={() => setShowScheduleDialog(true)}
-                  className="w-full rounded-full bg-[#00A878] px-6 py-3 text-white hover:bg-[#00936B] font-medium"
+                <a
+                  href="mailto:info@tier4intelligence.com"
+                  className="flex items-center gap-3 text-cream-300/70 hover:text-cream-100 transition-colors text-sm"
                 >
-                 Free Consultation
-                </Button>
-                <Button
-                  asChild
-                  variant="outline"
-                  className="w-full rounded-full border-white/20 px-6 py-3 text-white hover:bg-white/10 hover:text-white font-medium"
-                >
-                  <Link href="/contact">
-                    Contact Us
-                  </Link>
-                </Button>
+                  <Mail className="h-4 w-4 text-teal-400" />
+                  info@tier4intelligence.com
+                </a>
+                <div className="flex items-center gap-3 text-cream-300/70 text-sm">
+                  <MapPin className="h-4 w-4 text-teal-400" />
+                  Alpharetta, GA
+                </div>
               </div>
+            </div>
+
+            {/* Navigation */}
+            <div>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-cream-100 mb-6">Pages</h3>
+              <nav className="flex flex-col gap-3">
+                {NAV_LINKS.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="text-cream-300/70 hover:text-cream-100 transition-colors text-sm flex items-center gap-2 group"
+                  >
+                    {link.name}
+                    <ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </Link>
+                ))}
+              </nav>
+            </div>
+
+            {/* Flywheel Stages */}
+            <div>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-cream-100 mb-6">The Flywheel</h3>
+              <nav className="flex flex-col gap-3">
+                {FLYWHEEL_STAGES.map((stage) => (
+                  <Link
+                    key={stage.href}
+                    href={stage.href}
+                    className="text-cream-300/70 hover:text-cream-100 transition-colors text-sm flex items-center gap-2 group"
+                  >
+                    {stage.name}
+                    <ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </Link>
+                ))}
+              </nav>
+            </div>
+
+            {/* Industries (keep some SEO links to existing pages) */}
+            <div>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-cream-100 mb-6">Industries</h3>
+              <nav className="flex flex-col gap-3">
+                <Link href="/ai-solutions/healthcare" className="text-cream-300/70 hover:text-cream-100 transition-colors text-sm">Healthcare</Link>
+                <Link href="/ai-solutions/finance" className="text-cream-300/70 hover:text-cream-100 transition-colors text-sm">Financial Services</Link>
+                <Link href="/ai-solutions/manufacturing" className="text-cream-300/70 hover:text-cream-100 transition-colors text-sm">Manufacturing</Link>
+                <Link href="/ai-solutions/retail" className="text-cream-300/70 hover:text-cream-100 transition-colors text-sm">Retail</Link>
+                <Link href="/ai-solutions" className="text-cream-300/70 hover:text-cream-100 transition-colors text-sm font-medium">View All</Link>
+              </nav>
             </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-white/10 py-8">
+        <div className="border-t border-cream-200/10 py-8">
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-            <p className="text-white/60 text-sm">
-              © {currentYear} Tier 4 Intelligence. All rights reserved.
+            <p className="text-cream-300/50 text-sm">
+              &copy; {currentYear} Tier 4 Intelligence. All rights reserved.
             </p>
-            <div className="flex items-center gap-6 text-sm text-white/60">
-              <Link href="/privacy" className="hover:text-white transition-colors">
-                Privacy Policy
-              </Link>
-              <Link href="/terms" className="hover:text-white transition-colors">
-                Terms of Service
-              </Link>
+            <div className="flex items-center gap-6 text-sm text-cream-300/50">
+              <Link href="/privacy" className="hover:text-cream-100 transition-colors">Privacy Policy</Link>
+              <Link href="/terms" className="hover:text-cream-100 transition-colors">Terms of Service</Link>
             </div>
           </div>
         </div>
       </div>
-      
-      <ScheduleDialog open={showScheduleDialog} onOpenChange={setShowScheduleDialog} />
     </footer>
   )
 }

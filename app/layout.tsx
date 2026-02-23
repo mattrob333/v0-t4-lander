@@ -1,24 +1,42 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import { Inter, Cormorant_Garamond, DM_Mono } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
-import { Header } from "@/components/header"
+import { NavBar } from "@/components/nav-bar"
 import { Footer } from "@/components/footer"
-// import { DebugEnvironment } from "@/components/debug-environment"
 
-const inter = Inter({ 
+const inter = Inter({
   subsets: ["latin"],
-  display: 'swap', // Use font-display: swap for better performance
+  display: "swap",
   preload: true,
-  fallback: ['system-ui', 'arial']
+  variable: "--font-inter",
+  fallback: ["system-ui", "arial"],
+})
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  display: "swap",
+  preload: true,
+  variable: "--font-cormorant",
+  weight: ["400", "500", "600", "700"],
+  fallback: ["Georgia", "serif"],
+})
+
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  preload: true,
+  variable: "--font-dm-mono",
+  weight: ["400", "500"],
+  fallback: ["Menlo", "monospace"],
 })
 
 export const metadata: Metadata = {
-  title: "5-Day AI POC | 3-4x ROI Validation | Tier 4 Intelligence",
-  description: "Get AI clarity in days, not months. Vendor-neutral AI consulting delivering rapid POCs with proven ROI. No buzzwords, just results for San Francisco enterprises.",
-  keywords: "AI consulting, 5-day POC, rapid AI implementation, vendor-neutral AI, AI proof-of-concept, AI ROI validation, executive AI strategy, San Francisco AI consulting",
+  title: "AI Growth Flywheel for Home Services | Tier 4 Intelligence",
+  description: "Tier 4 Intelligence builds and operates AI systems that compound growth across PE-backed home services platforms. SEO, call handling, lead conversion, and review generation — managed as a service.",
+  keywords: "AI home services, PE portfolio AI, home services AI automation, AI growth flywheel, EBITDA optimization AI, ServiceTitan AI integration, home services private equity",
   authors: [{ name: "Tier 4 Intelligence" }],
   creator: "Tier 4 Intelligence",
   publisher: "Tier 4 Intelligence",
@@ -27,21 +45,21 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL('https://tier4intelligence.com'),
+  metadataBase: new URL("https://tier4intelligence.com"),
   alternates: {
-    canonical: 'https://tier4intelligence.com',
+    canonical: "https://tier4intelligence.com",
   },
   icons: {
     icon: [
-      { url: '/favicon.ico' },
-      { url: '/favicon.png', type: 'image/png' },
+      { url: "/favicon.ico" },
+      { url: "/favicon.png", type: "image/png" },
     ],
-    shortcut: '/favicon.ico',
-    apple: '/favicon.png',
+    shortcut: "/favicon.ico",
+    apple: "/favicon.png",
   },
   openGraph: {
-    title: "Tier 4 Intelligence",
-    description: "Rapid AI implementation without the buzzwords. Get a working proof-of-concept in 5 days with validated ROI for your enterprise.",
+    title: "Tier 4 Intelligence | AI Growth Flywheel for Home Services",
+    description: "We build and operate AI systems that compound growth across PE-backed home services platforms.",
     url: "https://tier4intelligence.com",
     siteName: "Tier 4 Intelligence",
     images: [
@@ -49,7 +67,7 @@ export const metadata: Metadata = {
         url: "https://tier4intelligence.com/images/optimized/tier4-hero-1024w.jpg",
         width: 1200,
         height: 630,
-        alt: "Tier 4 Intelligence - 5-Day AI POC with Validated ROI",
+        alt: "Tier 4 Intelligence - AI Growth Flywheel for Home Services",
       },
     ],
     locale: "en_US",
@@ -57,8 +75,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "5-Day AI POC with 3-4x ROI | Tier 4 Intelligence",
-    description: "Rapid AI implementation without the buzzwords. Get working proof of concept in 5 days.",
+    title: "AI Growth Flywheel for Home Services | Tier 4 Intelligence",
+    description: "We build and operate AI systems that compound growth across PE-backed home services platforms.",
     images: ["https://tier4intelligence.com/images/optimized/tier4-hero-1024w.jpg"],
     creator: "@tier4intel",
     site: "@tier4intel",
@@ -69,15 +87,15 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   verification: {
-    google: 'google-site-verification-code',
+    google: "google-site-verification-code",
   },
-  generator: 'Next.js',
+  generator: "Next.js",
 }
 
 export default function RootLayout({
@@ -88,19 +106,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        
         {/* Resource Hints */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://tier4intelligence.com" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <link rel="preconnect" href="https://vitals.vercel-insights.com" />
-        
-        {/* Font Preload - Critical for LCP optimization */}
-        {/* Removed specific font file preloading to avoid 404 errors */}
-        
-        {/* Prefetch critical pages */}
-        
+
         {/* Meta tags for crawlers */}
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -110,8 +122,7 @@ export default function RootLayout({
         <meta name="CCBot" content="index, follow" />
         <meta name="anthropic-ai" content="index, follow" />
         <meta name="claude-web" content="index, follow" />
-        
-        
+
         {/* Structured Data - Schema.org JSON-LD */}
         <script
           type="application/ld+json"
@@ -128,132 +139,141 @@ export default function RootLayout({
                     "@type": "ImageObject",
                     "url": "https://tier4intelligence.com/images/optimized/tier4-logo-horizontal.webp",
                     "width": 600,
-                    "height": 60
+                    "height": 60,
                   },
-                  "description": "AI consulting firm specializing in 5-day proof of concepts with 3-4x ROI validation, vendor-neutral assessments, and executive AI education",
-                  "telephone": "+1-415-XXX-XXXX",
-                  "email": "contact@tier4intelligence.com",
+                  "description": "Tier 4 Intelligence builds and operates AI systems that compound growth across PE-backed home services platforms — from SEO and call handling to lead conversion and review generation.",
+                  "email": "info@tier4intelligence.com",
                   "address": {
                     "@type": "PostalAddress",
-                    "addressLocality": "San Francisco",
-                    "addressRegion": "CA",
-                    "addressCountry": "US"
+                    "streetAddress": "925 North Point Parkway",
+                    "addressLocality": "Alpharetta",
+                    "addressRegion": "GA",
+                    "postalCode": "30005",
+                    "addressCountry": "US",
                   },
                   "sameAs": [
                     "https://www.linkedin.com/company/tier4intelligence",
                     "https://twitter.com/tier4intel",
-                    "https://github.com/tier4intelligence"
                   ],
                   "knowsAbout": [
-                    "Artificial Intelligence",
-                    "Machine Learning",
-                    "AI Proof of Concept",
-                    "Rapid AI Implementation",
-                    "Vendor-Neutral AI Consulting",
-                    "AI ROI Validation",
-                    "Executive AI Strategy"
-                  ]
+                    "AI Growth Flywheel",
+                    "Home Services AI Automation",
+                    "Private Equity Portfolio Optimization",
+                    "AI Call Handling",
+                    "AI Lead Conversion",
+                    "AI Review Generation",
+                    "ServiceTitan Integration",
+                    "EBITDA Optimization",
+                  ],
                 },
                 {
                   "@type": "WebSite",
                   "@id": "https://tier4intelligence.com/#website",
                   "url": "https://tier4intelligence.com",
                   "name": "Tier 4 Intelligence",
-                  "publisher": {"@id": "https://tier4intelligence.com/#organization"},
-                  "potentialAction": {
-                    "@type": "SearchAction",
-                    "target": "https://tier4intelligence.com/search?q={search_term_string}",
-                    "query-input": "required name=search_term_string"
-                  }
+                  "publisher": { "@id": "https://tier4intelligence.com/#organization" },
                 },
                 {
                   "@type": "Service",
-                  "serviceType": "AI Consulting",
-                  "provider": {"@id": "https://tier4intelligence.com/#organization"},
+                  "serviceType": "AI Growth Flywheel",
+                  "provider": { "@id": "https://tier4intelligence.com/#organization" },
                   "areaServed": "United States",
                   "hasOfferCatalog": {
                     "@type": "OfferCatalog",
-                    "name": "AI Consulting Services",
+                    "name": "AI Growth Flywheel Stages",
                     "itemListElement": [
                       {
                         "@type": "Offer",
                         "itemOffered": {
                           "@type": "Service",
-                          "name": "5-Day AI Proof of Concept",
-                          "description": "Rapid POC development delivering working AI prototype in 5 days with 3-4x ROI validation"
-                        }
+                          "name": "SEO & Content Engine",
+                          "description": "AI-generated local content and Google Business optimization driving 4x organic traffic growth",
+                        },
                       },
                       {
                         "@type": "Offer",
                         "itemOffered": {
                           "@type": "Service",
-                          "name": "AI Opportunity Assessment",
-                          "description": "Vendor-neutral evaluation identifying highest-ROI AI opportunities for your business"
-                        }
+                          "name": "AI Call Handling",
+                          "description": "24/7 AI receptionist with intelligent routing achieving 93% answer rate",
+                        },
                       },
                       {
                         "@type": "Offer",
                         "itemOffered": {
                           "@type": "Service",
-                          "name": "60-Minute Executive AI Briefing",
-                          "description": "No-buzzword AI strategy session for C-suite executives"
-                        }
-                      }
-                    ]
-                  }
-                }
-              ]
-            })
+                          "name": "Lead Conversion System",
+                          "description": "AI-powered follow-up and lead scoring delivering 3.2x lead-to-job conversion",
+                        },
+                      },
+                      {
+                        "@type": "Offer",
+                        "itemOffered": {
+                          "@type": "Service",
+                          "name": "Job Execution & Upsell",
+                          "description": "Dispatch optimization and AI upsell recommendations increasing average ticket by 28%",
+                        },
+                      },
+                      {
+                        "@type": "Offer",
+                        "itemOffered": {
+                          "@type": "Service",
+                          "name": "Review & Reputation Engine",
+                          "description": "Automated review generation and sentiment analysis achieving 4.8-star portfolio average",
+                        },
+                      },
+                    ],
+                  },
+                },
+              ],
+            }),
           }}
         />
       </head>
-      <body className={inter.className}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <Header />
+      <body className={`${inter.variable} ${cormorant.variable} ${dmMono.variable} font-body`}>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+          <NavBar />
           {children}
           <Footer />
           <Toaster />
         </ThemeProvider>
-        
+
         {/* Load non-critical scripts deferred */}
         <script defer src="/scripts/analytics.js"></script>
-        
+
         {/* Temporary: Clear existing service workers */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              // Clear any existing service workers in development
               if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
                 if ('serviceWorker' in navigator) {
                   navigator.serviceWorker.getRegistrations().then(function(registrations) {
                     for(let registration of registrations) {
                       registration.unregister();
-                      console.log('🗑️ Cleared existing service worker:', registration);
                     }
                   });
                 }
               }
-            `
+            `,
           }}
         />
-        
+
         {/* Service Worker Registration - Only in production */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              // Completely skip service worker in development
               if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
-                console.log('🛑 Service Worker registration skipped in development mode');
+                console.log('Service Worker registration skipped in development mode');
               } else if ('serviceWorker' in navigator) {
                 window.addEventListener('load', function() {
                   navigator.serviceWorker.register('/sw.js').then(function(registration) {
-                    console.log('🛡️ Service Worker registered:', registration);
+                    console.log('Service Worker registered:', registration);
                   }).catch(function(error) {
-                    console.log('❌ Service Worker registration failed:', error);
+                    console.log('Service Worker registration failed:', error);
                   });
                 });
               }
-            `
+            `,
           }}
         />
       </body>

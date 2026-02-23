@@ -5,9 +5,9 @@ export function ServiceSchema() {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": "https://tier4intelligence.com/#service",
-    "serviceType": "AI Consulting",
-    "name": "AI Consulting and Implementation Services",
-    "description": "Comprehensive AI consulting services including 5-day proof of concepts, opportunity assessments, and executive strategy sessions with guaranteed ROI validation.",
+    "serviceType": "AI Growth Flywheel",
+    "name": "AI Growth Flywheel for Home Services",
+    "description": "End-to-end AI system that compounds growth across PE-backed home services platforms — from SEO and call handling to lead conversion, job execution, and review generation.",
     "provider": {
       "@id": "https://tier4intelligence.com/#organization"
     },
@@ -15,30 +15,24 @@ export function ServiceSchema() {
       {
         "@type": "Country",
         "name": "United States"
-      },
-      {
-        "@type": "Country",
-        "name": "Canada" 
       }
     ],
     "availableChannel": [
       {
         "@type": "ServiceChannel",
-        "serviceUrl": "https://tier4intelligence.com",
-        "servicePhone": "+1-415-555-0123",
-        "serviceSmsNumber": "+1-415-555-0123"
+        "serviceUrl": "https://tier4intelligence.com"
       }
     ],
     "category": [
-      "AI Consulting",
-      "Machine Learning",
-      "Digital Transformation",
-      "Technology Strategy",
-      "Business Intelligence"
+      "AI Growth Flywheel",
+      "Home Services AI",
+      "AI Automation",
+      "Revenue Operations",
+      "Private Equity Portfolio Optimization"
     ],
     "audience": {
       "@type": "Audience",
-      "audienceType": "Enterprise",
+      "audienceType": "Private Equity Firms and PE-backed Home Services Platforms",
       "geographicArea": {
         "@type": "Country",
         "name": "United States"
@@ -46,146 +40,97 @@ export function ServiceSchema() {
     },
     "serviceOutput": {
       "@type": "Thing",
-      "name": "Working AI Prototype with ROI Validation",
-      "description": "Functional AI proof of concept with documented 3-4x ROI potential"
+      "name": "Compounding AI Growth System",
+      "description": "Fully managed AI system delivering measurable growth across SEO, call handling, lead conversion, job execution, and review generation."
     },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "AI Consulting Services",
-      "description": "Complete suite of AI implementation and strategy services",
+      "name": "AI Growth Flywheel Stages",
+      "description": "Five interconnected AI systems that compound growth across home services operations",
       "itemListElement": [
         {
           "@type": "Offer",
-          "@id": "https://tier4intelligence.com/services/5-day-poc/#offer",
-          "name": "5-Day AI Proof of Concept",
-          "description": "Rapid POC development delivering working AI prototype in 5 days with 3-4x ROI validation. Perfect for enterprises looking to validate AI opportunities quickly.",
+          "@id": "https://tier4intelligence.com/growth-flywheel#seo-content",
+          "name": "SEO & Content Engine",
+          "description": "AI-generated local content and Google Business optimization driving 4x organic traffic growth across all portfolio locations.",
           "itemOffered": {
             "@type": "Service",
-            "name": "5-Day AI Proof of Concept",
-            "serviceType": "AI Implementation",
-            "description": "Comprehensive 5-day intensive program delivering a working AI prototype with validated ROI metrics and implementation roadmap.",
-            "duration": "P5D",
+            "name": "SEO & Content Engine",
+            "serviceType": "AI Content Generation",
+            "description": "Automated local SEO content creation, Google Business Profile optimization, and organic traffic growth engine for home services.",
             "provider": {
               "@id": "https://tier4intelligence.com/#organization"
             }
           },
-          "price": "25000",
-          "priceCurrency": "USD",
-          "priceValidUntil": "2024-12-31",
-          "availability": "https://schema.org/InStock",
-          "validFrom": "2024-01-01",
-          "category": "AI Proof of Concept",
-          "eligibleRegion": {
-            "@type": "Country",
-            "name": "United States"
-          },
-          "businessFunction": "http://purl.org/goodrelations/v1#Sell"
+          "category": "AI SEO"
         },
         {
           "@type": "Offer",
-          "@id": "https://tier4intelligence.com/services/ai-opportunity-assessment/#offer", 
-          "name": "AI Opportunity Assessment",
-          "description": "Vendor-neutral evaluation identifying highest-ROI AI opportunities for your business. Comprehensive analysis of your current processes and AI readiness.",
+          "@id": "https://tier4intelligence.com/growth-flywheel#call-handling",
+          "name": "AI Call Handling",
+          "description": "24/7 AI receptionist with intelligent routing achieving 93% answer rate, eliminating missed calls and after-hours revenue leakage.",
           "itemOffered": {
             "@type": "Service",
-            "name": "AI Opportunity Assessment",
-            "serviceType": "AI Strategy",
-            "description": "Detailed assessment of your organization's AI readiness and opportunity identification with vendor-neutral recommendations.",
-            "duration": "P2W",
+            "name": "AI Call Handling",
+            "serviceType": "AI Voice Agent",
+            "description": "24/7 AI-powered call answering, intelligent routing, appointment scheduling, and ServiceTitan integration for home services companies.",
             "provider": {
               "@id": "https://tier4intelligence.com/#organization"
             }
           },
-          "price": "15000",
-          "priceCurrency": "USD", 
-          "priceValidUntil": "2024-12-31",
-          "availability": "https://schema.org/InStock",
-          "validFrom": "2024-01-01",
-          "category": "AI Assessment",
-          "eligibleRegion": {
-            "@type": "Country",
-            "name": "United States"
-          },
-          "businessFunction": "http://purl.org/goodrelations/v1#Sell"
+          "category": "AI Call Handling"
         },
         {
           "@type": "Offer",
-          "@id": "https://tier4intelligence.com/services/executive-briefing/#offer",
-          "name": "60-Minute Executive AI Briefing",
-          "description": "No-buzzword AI strategy session for C-suite executives. Get clarity on AI opportunities and implementation strategies.",
+          "@id": "https://tier4intelligence.com/growth-flywheel#lead-conversion",
+          "name": "Lead Conversion System",
+          "description": "AI-powered follow-up sequences and lead scoring delivering 3.2x lead-to-job conversion improvement.",
           "itemOffered": {
             "@type": "Service",
-            "name": "60-Minute Executive AI Briefing",
-            "serviceType": "AI Strategy Consultation",
-            "description": "Executive-level AI strategy session providing clear, actionable insights without technical jargon.",
-            "duration": "PT1H",
+            "name": "Lead Conversion System",
+            "serviceType": "AI Lead Management",
+            "description": "Automated lead nurturing, AI-powered follow-up sequences, predictive lead scoring, and conversion optimization for home services.",
             "provider": {
               "@id": "https://tier4intelligence.com/#organization"
             }
           },
-          "price": "0",
-          "priceCurrency": "USD",
-          "priceValidUntil": "2024-12-31",
-          "availability": "https://schema.org/InStock",
-          "validFrom": "2024-01-01",
-          "category": "AI Strategy",
-          "eligibleRegion": {
-            "@type": "Country",
-            "name": "United States"
+          "category": "AI Lead Conversion"
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://tier4intelligence.com/growth-flywheel#job-execution",
+          "name": "Job Execution & Upsell",
+          "description": "Dispatch optimization and AI upsell recommendations increasing average ticket size by 28%.",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Job Execution & Upsell",
+            "serviceType": "AI Operations Optimization",
+            "description": "AI-powered dispatch optimization, technician routing, real-time upsell recommendations, and ticket size maximization.",
+            "provider": {
+              "@id": "https://tier4intelligence.com/#organization"
+            }
           },
-          "businessFunction": "http://purl.org/goodrelations/v1#Sell"
+          "category": "AI Operations"
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://tier4intelligence.com/growth-flywheel#reviews",
+          "name": "Review & Reputation Engine",
+          "description": "Automated review generation and sentiment analysis achieving 4.8-star portfolio average across all locations.",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Review & Reputation Engine",
+            "serviceType": "AI Reputation Management",
+            "description": "Automated post-job review solicitation, sentiment analysis, response generation, and reputation monitoring for home services portfolios.",
+            "provider": {
+              "@id": "https://tier4intelligence.com/#organization"
+            }
+          },
+          "category": "AI Reputation Management"
         }
       ]
     },
-    "review": [
-      {
-        "@type": "Review",
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": 5,
-          "bestRating": 5,
-          "worstRating": 1
-        },
-        "author": {
-          "@type": "Organization",
-          "name": "Fortune 500 Manufacturing Company"
-        },
-        "reviewBody": "Tier 4 Intelligence delivered exactly what they promised - a working AI prototype in 5 days that validated 4.2x ROI. Their vendor-neutral approach saved us from costly vendor lock-in.",
-        "datePublished": "2024-01-15"
-      },
-      {
-        "@type": "Review",
-        "reviewRating": {
-          "@type": "Rating",
-          "ratingValue": 5,
-          "bestRating": 5,
-          "worstRating": 1
-        },
-        "author": {
-          "@type": "Organization", 
-          "name": "Healthcare Technology Leader"
-        },
-        "reviewBody": "The executive briefing was incredibly valuable. Clear, no-nonsense AI strategy that our C-suite could actually understand and act on.",
-        "datePublished": "2024-02-20"
-      }
-    ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": 4.9,
-      "reviewCount": 47,
-      "bestRating": 5,
-      "worstRating": 1
-    },
-    "termsOfService": "https://tier4intelligence.com/terms-of-service",
-    "serviceArea": {
-      "@type": "GeoCircle",
-      "geoMidpoint": {
-        "@type": "GeoCoordinates",
-        "latitude": 37.7749,
-        "longitude": -122.4194
-      },
-      "geoRadius": "5000000"
-    }
+    "termsOfService": "https://tier4intelligence.com/terms-of-service"
   }
 
   return (

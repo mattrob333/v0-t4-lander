@@ -25,3 +25,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Old nested project copy
+v0-t4-lander/
+
+# Windows artifacts
+nul

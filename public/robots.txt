@@ -128,24 +128,18 @@ Crawl-delay: 5
 # These help AI systems understand our content better
 
 # Primary Content Areas - High Priority for AI
-Allow: /services/
-Allow: /ai-solutions/
+Allow: /growth-flywheel/
+Allow: /how-it-works/
 Allow: /about/
-Allow: /resources/
-Allow: /case-studies/
+Allow: /blog/
+Allow: /contact/
+Allow: /ai-solutions/
+Allow: /solutions/
 
 # Structured Data Endpoints
 Allow: /schema/
 Allow: /api/schema/
 Allow: /api/seo/
-
-# AI-Friendly Content
-Allow: /faq/
-Allow: /methodology/
-Allow: /roi-calculator/
-Allow: /blog/
-Allow: /insights/
-Allow: /whitepapers/
 
 # Geo-Targeted Content
 Allow: /locations/

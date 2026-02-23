@@ -18,17 +18,12 @@ const useCases = [
 // Static pages
 const staticPages = [
   { url: '', priority: '1.0', changefreq: 'weekly' },
-  { url: '/services/', priority: '0.9', changefreq: 'weekly' },
-  { url: '/services/5-day-poc/', priority: '0.9', changefreq: 'weekly' },
-  { url: '/services/ai-opportunity-assessment/', priority: '0.9', changefreq: 'weekly' },
-  { url: '/services/executive-briefing/', priority: '0.9', changefreq: 'weekly' },
+  { url: '/growth-flywheel/', priority: '0.9', changefreq: 'weekly' },
+  { url: '/how-it-works/', priority: '0.8', changefreq: 'monthly' },
   { url: '/about/', priority: '0.8', changefreq: 'monthly' },
+  { url: '/blog/', priority: '0.8', changefreq: 'weekly' },
   { url: '/contact/', priority: '0.8', changefreq: 'monthly' },
-  { url: '/case-studies/', priority: '0.8', changefreq: 'weekly' },
-  { url: '/resources/', priority: '0.7', changefreq: 'weekly' },
-  { url: '/methodology/', priority: '0.7', changefreq: 'monthly' },
-  { url: '/roi-calculator/', priority: '0.7', changefreq: 'monthly' },
-  { url: '/schedule-assessment/', priority: '0.9', changefreq: 'daily' }
+  { url: '/solutions/', priority: '0.7', changefreq: 'weekly' },
 ];
 
 function generateSitemap() {
@@ -103,38 +98,38 @@ function generateAISitemap() {
   
   // High-value content for AI systems with enhanced metadata
   const aiPriorityPages = [
-    { 
-      url: '', 
-      title: '5-Day AI POC with 3-4x ROI Validation', 
-      desc: 'Rapid AI implementation without buzzwords',
+    {
+      url: '',
+      title: 'AI Growth Flywheel for Home Services',
+      desc: 'Compounding AI system for PE-backed home services platforms',
       priority: '1.0',
       changefreq: 'daily'
     },
-    { 
-      url: '/services/5-day-poc/', 
-      title: '5-Day AI Proof of Concept', 
-      desc: 'Working AI prototype in 5 days with ROI validation',
+    {
+      url: '/growth-flywheel/',
+      title: 'The AI Growth Flywheel',
+      desc: 'Five interconnected AI stages that compound growth across home services portfolios',
       priority: '0.9',
       changefreq: 'weekly'
     },
-    { 
-      url: '/services/ai-opportunity-assessment/', 
-      title: 'AI Opportunity Assessment', 
-      desc: 'Vendor-neutral AI evaluation and strategy',
-      priority: '0.9',
-      changefreq: 'weekly'
-    },
-    { 
-      url: '/methodology/', 
-      title: 'AI Implementation Methodology', 
-      desc: 'Proven approach to rapid AI deployment',
+    {
+      url: '/how-it-works/',
+      title: 'How We Deploy AI for Home Services',
+      desc: 'From consultation to continuous optimization — our proven process',
       priority: '0.8',
       changefreq: 'monthly'
     },
-    { 
-      url: '/case-studies/', 
-      title: 'AI Success Stories', 
-      desc: 'Real ROI results from AI implementations',
+    {
+      url: '/about/',
+      title: 'About Tier 4 Intelligence',
+      desc: 'Enterprise AI discipline meets home services expertise',
+      priority: '0.8',
+      changefreq: 'monthly'
+    },
+    {
+      url: '/blog/',
+      title: 'Insights on AI and Home Services',
+      desc: 'Perspectives on AI automation, home services technology, and PE portfolio optimization',
       priority: '0.8',
       changefreq: 'weekly'
     }
